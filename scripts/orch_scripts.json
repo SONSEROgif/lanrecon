@@ -1,0 +1,47 @@
+{
+  "presets": [
+    {
+      "name": "Веб-аудит",
+      "chain": [
+        "web",
+        "nuclei"
+      ]
+    },
+    {
+      "name": "SMB+SSH",
+      "chain": [
+        "smb",
+        "ssh"
+      ]
+    },
+    {
+      "name": "Полный аудит",
+      "chain": [
+        "web",
+        "nuclei",
+        "smb",
+        "ssh",
+        "ldap",
+        "rdp",
+        "snmp",
+        "tls"
+      ]
+    },
+    {
+      "name": "CVE-скан",
+      "chain": [
+        "nuclei"
+      ]
+    },
+    {
+      "name": "Авто-сеть 27.11 20:46",
+      "chain": [
+        "web",
+        "nuclei",
+        "smb",
+        "ssh"
+      ]
+    }
+  ],
+  "scripts": []
+}

@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""lanrecon — unified entry point for the toolkit.
+
+Privileged commands (scan / wifi / mitm / dashboard) auto-elevate via sudo.
+Use --no-root to opt out.
+
+usage:
+    ./lanrecon --help
+    ./lanrecon --version
+    ./lanrecon scan --iface wlan1 --cidr 192.168.31.0/24
+    ./lanrecon report --results recon_x/results.json --out report
+    ./lanrecon wifi --check
+    ./lanrecon orch --from-results recon_x/results.json --plan
+    ./lanrecon dashboard
+"""
+import os
+import subprocess
+import sys
+
+import elevate
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PY = sys.executable
+VERSION = "0.1.0"
+
+COMMANDS = {
+    "scan": "lanrecon.py",
+    "report": "report.py",
+    "enrich": "enrich.py",
+    "wifi": "wifi.py",
+    "orch": "orchestrator.py",
+    "pipeline": "pipeline.py",
+    "scope": "scope.py",
+    "deps": "deps.py",
+    "config": "config.py",
+    "dashboard": "lanrecon_dashboard.py",
+    "mitm": "mitm.py",
+    "svc": "service_actions.py",
+    "reveng": "reveng.py",
+    "webatk": "webatk.py",
+    "scheduler": "scheduler.py",
+}
+
+HELP = """usage: lanrecon <command> [args]
+
+commands:
+  scan       engine: discovery / scan / sniff / mitm / report
+  report     Markdown + HTML report
+  enrich     CVE enrichment (searchsploit)
+  wifi       Wi-Fi: scan / wps / capture / 22000 / hashcat / monitor
+  orch       orchestrator (scope / DB / chains / CVE)
+  pipeline   simple plan
+  scope      scope gate + audit log
+  deps       check / install tools
+  config     show config
+  dashboard  open the GUI
+  mitm       bettercap ARP/DNS (scope-gated)
+  svc        per-service actions (web/smb/ssh/ldap/rdp/snmp/tls)
+
+global flags:
+  --version  print version
+  --no-root  do not auto-elevate via sudo
+
+examples:
+  ./lanrecon scan --iface wlan1 --cidr 192.168.31.0/24 --scanner netscan
+  ./lanrecon wifi --pipeline --iface wlan1mon --bssid AA:BB:CC:DD:EE:FF --mask-digits 8
+  ./lanrecon orch --from-results recon_x/results.json --chain web,nuclei
+"""
+
+
+def main():
+    args = sys.argv[1:]
+    if "--version" in args:
+        print(f"lanrecon {VERSION}")
+        return
+    no_root = "--no-root" in args
+    if no_root:
+        args = [a for a in args if a != "--no-root"]
+    if not args or args[0] in ("-h", "--help", "help"):
+        print(HELP)
+        return
+    command = args[0]
+    target = COMMANDS.get(command)
+    if not target:
+        sys.exit(f"unknown command: {command}\n\n{HELP}")
+    if command == "dashboard":
+        if os.path.isdir(os.path.join(HERE, "vendor", "customtkinter")):
+            target = "lanrecon_ctk.py"
+        else:
+            target = "lanrecon_dashboard.py"
+    if elevate.command_needs_root(command) and not elevate.is_root() \
+            and not no_root:
+        elevate.ensure_root([os.path.abspath(__file__)] + args)
+    path = os.path.join(HERE, target)
+    if not os.path.exists(path):
+        sys.exit(f"module missing: {target}")
+    sys.exit(subprocess.call([PY, path] + args[1:]))
+
+
+if __name__ == "__main__":
+    main()

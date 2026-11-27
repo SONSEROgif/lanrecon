@@ -1,0 +1,13 @@
+{
+  "iface": "lan1",
+  "cidr": "192.168.1.0/24",
+  "scope": "scope.json",
+  "db": "findings.db",
+  "wifi_scope": "wifi_scope.json",
+  "wordlist": "/usr/share/wordlists/rockyou.txt",
+  "hashcat": "hashcat",
+  "cloud_remote": "",
+  "telegram_token": "",
+  "telegram_chat": "",
+  "webhook_url": ""
+}

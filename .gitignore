@@ -1,0 +1,40 @@
+# живые конфиги (твои данные) — в репозиторий идут только *.example.json
+lanrecon.conf.json
+scope.json
+wifi_scope.json
+my_objects.json
+findings.db
+findings.db-*
+audit.log
+scan_schedule.json
+ui_state.json
+
+# результаты сканов (данные твоей сети)
+recon_*/
+recon_ctk_*/
+orch_out/
+report_ctk*/
+enriched*.json
+test_results.json
+ctk_input.json
+bundle_*.zip
+sched_*/
+fuzz_*
+nuclei_*.jsonl
+nuclei_*.txt
+*.pcap
+*.pcapng
+*.hc22000
+*.potfile
+
+# тяжёлое / стороннее
+vendor/
+.rust/
+.ghidra_home/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+rust/core/target/
+rust/netscan

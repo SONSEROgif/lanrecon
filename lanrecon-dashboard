@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# lanrecon-dashboard — launch the GUI (auto-elevates via sudo unless --no-root)
+set -e
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+NO_ROOT=0
+ARGS=()
+for a in "$@"; do
+  if [ "$a" = "--no-root" ]; then
+    NO_ROOT=1
+  else
+    ARGS+=("$a")
+  fi
+done
+
+if [ -d "$DIR/vendor/customtkinter" ]; then
+  APP="$DIR/lanrecon_ctk.py"
+else
+  APP="$DIR/lanrecon_dashboard.py"
+fi
+
+if [ "$(id -u)" -ne 0 ] && [ "$NO_ROOT" -eq 0 ]; then
+  echo "[elevate] требуется root — запрашиваю sudo ..." >&2
+  exec sudo -E python3 "$APP" "${ARGS[@]}"
+fi
+
+exec python3 "$APP" "${ARGS[@]}"

@@ -1,0 +1,4 @@
+{
+  "bssids": ["AA:BB:CC:DD:EE:FF"],
+  "_note": "добавь BSSID своей точки; capture разрешён только для этих BSSID"
+}
