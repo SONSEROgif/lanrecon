@@ -124,10 +124,6 @@ rust/            Rust: netscan, core       tests/     pytest
 install.sh / INSTALL.md / GIT.md  vendor/ (после установки)
 ```
 
-## Как залить на свой GitHub
-
-Пошагово (токен + создание репозитория + push): [GIT.md](GIT.md).
-
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
