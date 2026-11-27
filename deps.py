@@ -8,9 +8,15 @@ usage:
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_vendor = os.path.join(HERE, "vendor")
+if _vendor not in sys.path and os.path.isdir(_vendor):
+    sys.path.insert(0, _vendor)
 
 # tool -> apt package
 APT_PKGS = {
@@ -20,19 +26,43 @@ APT_PKGS = {
     "tshark": "tshark",
     "httpx": "httpx-toolkit",
     "nuclei": "nuclei",
+    "gobuster": "gobuster",
+    "ffuf": "ffuf",
+    "subfinder": "subfinder",
+    "amass": "amass",
+    "dnsenum": "dnsenum",
+    "theHarvester": "theharvester",
+    "spiderfoot": "spiderfoot",
+    "responder": "responder",
+    "sqlmap": "sqlmap",
     "searchsploit": "exploitdb",
     "enum4linux": "enum4linux",
     "ssh-audit": "ssh-audit",
     "bettercap": "bettercap",
     "arpspoof": "dsniff",
     "dig": "dnsutils",
+    "hashcat": "hashcat",
+    "hcxdumptool": "hcxdumptool",
+    "hcxpcapngtool": "hcxpcapngtool",
+    "airmon-ng": "aircrack-ng",
+    "r2": "radare2",
+    "rabin2": "radare2",
+    "binwalk": "binwalk",
+    "exiftool": "libimage-exiftool-perl",
+    "rclone": "rclone",
 }
 
-PIP_PKGS = {"scapy": "scapy", "maxminddb": "maxminddb"}
+PIP_PKGS = {
+    "scapy": "scapy",
+    "maxminddb": "maxminddb",
+    "customtkinter": "customtkinter",
+    "tkinterdnd2": "tkinterdnd2",
+}
 
 BINNAMES = {
     "httpx": ["httpx", "httpx-toolkit"],
     "enum4linux": ["enum4linux", "enum4linux-ng"],
+    "theHarvester": ["theHarvester", "theharvester"],
 }
 
 
@@ -56,8 +86,12 @@ def check():
             __import__(mod)
             present[mod] = f"python:{mod}"
         except Exception:  # noqa: BLE001
-            present[mod] = None
-            missing.append(mod)
+            try:
+                __import__(mod)
+                present[mod] = f"vendor:{mod}"
+            except Exception:  # noqa: BLE001
+                present[mod] = None
+                missing.append(mod)
     return {"present": present, "missing": missing}
 
 

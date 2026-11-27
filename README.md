@@ -178,3 +178,13 @@ cp scope.example.json scope.json
 cp wifi_scope.example.json wifi_scope.json
 python3 -m pip install --target vendor customtkinter tkinterdnd2
 ```
+
+## Установка
+
+```bash
+./install.sh --with-ghidra   # тулзы + vendor + Rust + конфиги (Kali)
+./install.sh --dry-run       # посмотреть, что будет сделано
+```
+
+Подробности и ручная установка для не-Kali: [INSTALL.md](INSTALL.md).
+Проверка: `python3 deps.py --list` и `python3 -m pytest -q tests/`.
